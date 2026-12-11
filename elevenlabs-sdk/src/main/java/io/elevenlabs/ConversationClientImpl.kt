@@ -58,8 +58,8 @@ internal object ConversationClientImpl {
             val tokenService = TokenService(baseUrl = config.apiEndpoint)
             val tokenResponse = tokenService.fetchPublicAgentToken(
                 config.agentId!!,
-                config.overrides?.client?.source ?: "android_sdk",
-                config.overrides?.client?.version ?: BuildConfig.SDK_VERSION,
+                "android_sdk",
+                BuildConfig.SDK_VERSION,
                 config.environment
             )
             config.copy(conversationToken = tokenResponse.token, agentId = null)

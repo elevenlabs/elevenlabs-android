@@ -282,15 +282,15 @@ class ConversationOverridesBuilderTest {
     }
 
     @Test
-    fun `client overrides replace the default source_info`() {
+    fun `source_info ignores client overrides`() {
         val config = ConversationConfig(
             agentId = "agent",
             overrides = Overrides(client = ClientOverrides(source = "react_native_sdk", version = "1.2.3"))
         )
 
         val sourceInfo = ConversationOverridesBuilder.constructOverrides(config).getJSONObject("source_info")
-        assertEquals("react_native_sdk", sourceInfo.getString("source"))
-        assertEquals("1.2.3", sourceInfo.getString("version"))
+        assertEquals("android_sdk", sourceInfo.getString("source"))
+        assertEquals(BuildConfig.SDK_VERSION, sourceInfo.getString("version"))
     }
 
     private fun org.json.JSONArray.toList(): List<Any> = (0 until length()).map { get(it) }

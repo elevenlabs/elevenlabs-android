@@ -76,12 +76,11 @@ object ConversationOverridesBuilder {
         config.userId?.let { root.put("user_id", it) }
 
         // source_info
-        val client = config.overrides?.client
         root.put(
             "source_info",
             JSONObject()
-                .put("source", client?.source ?: "android_sdk")
-                .put("version", client?.version ?: BuildConfig.SDK_VERSION)
+                .put("source", "android_sdk")
+                .put("version", BuildConfig.SDK_VERSION)
         )
 
         return root
