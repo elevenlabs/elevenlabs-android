@@ -272,5 +272,26 @@ class ConversationOverridesBuilderTest {
         assertFalse(prompt.getJSONArray("knowledge_base").getJSONObject(0).has("usage_mode"))
     }
 
+    @Test
+    fun `source_info defaults to android_sdk and the SDK version`() {
+        val sourceInfo = ConversationOverridesBuilder.constructOverrides(ConversationConfig(agentId = "agent"))
+            .getJSONObject("source_info")
+
+        assertEquals("android_sdk", sourceInfo.getString("source"))
+        assertEquals(BuildConfig.SDK_VERSION, sourceInfo.getString("version"))
+    }
+
+    @Test
+    fun `source_info ignores client overrides`() {
+        val config = ConversationConfig(
+            agentId = "agent",
+            overrides = Overrides(client = ClientOverrides(source = "react_native_sdk", version = "1.2.3"))
+        )
+
+        val sourceInfo = ConversationOverridesBuilder.constructOverrides(config).getJSONObject("source_info")
+        assertEquals("android_sdk", sourceInfo.getString("source"))
+        assertEquals(BuildConfig.SDK_VERSION, sourceInfo.getString("version"))
+    }
+
     private fun org.json.JSONArray.toList(): List<Any> = (0 until length()).map { get(it) }
 }
