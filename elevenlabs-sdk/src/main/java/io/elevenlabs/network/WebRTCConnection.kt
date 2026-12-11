@@ -8,6 +8,7 @@ import io.elevenlabs.models.ConversationStatus
 import io.elevenlabs.models.DisconnectionDetails
 import io.elevenlabs.models.OutgoingEvent
 import io.elevenlabs.models.toConversationStatus
+import io.livekit.android.ConnectOptions
 import io.livekit.android.room.Room
 import io.livekit.android.room.participant.LocalParticipant
 import io.livekit.android.room.participant.Participant
@@ -95,7 +96,8 @@ class WebRTCConnection(
             Log.d("WebRTCConnection", "Connecting to LiveKit url: $serverUrl")
             room.connect(
                 url = serverUrl,
-                token = token
+                token = token,
+                options = ConnectOptions(singlePeerConnection = false)
             )
 
             // Start message processing
