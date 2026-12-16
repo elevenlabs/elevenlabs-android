@@ -3,6 +3,8 @@ package io.elevenlabs
 import org.json.JSONArray
 import org.json.JSONObject
 
+internal const val SDK_SOURCE = "android_sdk"
+
 /**
  * Helper to construct the initiation client data payload from ConversationConfig.
  */
@@ -76,12 +78,12 @@ object ConversationOverridesBuilder {
         config.userId?.let { root.put("user_id", it) }
 
         // source_info
-        config.overrides?.client?.let { c ->
-            val src = JSONObject()
-            c.source?.let { src.put("source", it) }
-            c.version?.let { src.put("version", it) }
-            if (src.length() > 0) root.put("source_info", src)
-        }
+        root.put(
+            "source_info",
+            JSONObject()
+                .put("source", SDK_SOURCE)
+                .put("version", BuildConfig.SDK_VERSION)
+        )
 
         return root
     }

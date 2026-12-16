@@ -150,6 +150,7 @@ data class Overrides(
     val agent: AgentOverrides? = null,
     val tts: TtsOverrides? = null,
     val conversation: ConversationOverrides? = null,
+    @Deprecated("Has no effect. The SDK always identifies itself as android_sdk with its own version.")
     val client: ClientOverrides? = null,
     val asr: AsrOverrides? = null,
     val turn: TurnOverrides? = null
@@ -258,6 +259,7 @@ data class SoftTimeoutConfigOverrides(
     val additionalSoftTimeoutMessages: List<String>? = null
 )
 
+@Deprecated("Has no effect. The SDK always identifies itself as android_sdk with its own version.")
 data class ClientOverrides(
     val source: String? = null,
     val version: String? = null
