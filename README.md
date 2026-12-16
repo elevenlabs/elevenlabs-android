@@ -284,6 +284,24 @@ Both parameters are optional and default to the standard ElevenLabs production e
 
 **Note**: If you are using [data residency](https://elevenlabs.io/docs/product-guides/administration/data-residency), make sure that both `apiEndpoint` and `websocketUrl` point to the same geographic region. For example `https://api.eu.residency.elevenlabs.io` and `wss://livekit.rtc.eu.residency.elevenlabs.io` respectively. A mismatch will result in errors when authenticating.
 
+### Android Auto
+
+Under Android Auto, the agent's voice can stay on the phone's speaker, because by default the SDK plays it as call audio. To play it in the car as media, set `useMediaStream = true`.
+
+The phone's built-in echo canceller then has nothing to remove, because the phone itself plays nothing: the agent hears itself through the car speakers and interrupts itself. Turn it off so WebRTC's software echo canceller runs instead:
+
+```kotlin
+val config = ConversationConfig(
+    agentId = "<your_agent_id>",
+    useMediaStream = true,
+    audioConfiguration = AudioPipelineConfiguration(
+        useHardwareAudioProcessing = false,
+    ),
+)
+```
+
+`useHardwareAudioProcessing = false` turns off both the built-in echo canceller and noise suppressor for this session only. Keep the default (`true`) when the phone plays the audio itself.
+
 ---
 
 ## Callbacks Overview
