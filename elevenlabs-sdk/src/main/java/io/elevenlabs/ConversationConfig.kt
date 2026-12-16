@@ -23,7 +23,7 @@ data class MutedSpeechEvent(val audioLevel: Float)
  * @param onMutedSpeech Invoked when local speech is detected while muted. Delivered on the main thread. Use this to show a "you're speaking while muted" indicator.
  * @param mutedSpeechThreshold Audio level in dB at which speech is detected. Defaults to -35 dB. Lower values are more sensitive.
  * @param useHardwareAudioProcessing When false, WebRTC's software echo canceller and noise suppressor replace the device's built-in ones. Defaults to true.
- * Set it to false when the agent plays on speakers the phone does not control, such as in Android Auto, or the agent hears itself.
+ * Can help when the agent hears its own voice and interrupts itself.
  */
 data class AudioPipelineConfiguration(
     val useSoftwareMute: Boolean = false,
