@@ -284,6 +284,21 @@ Both parameters are optional and default to the standard ElevenLabs production e
 
 **Note**: If you are using [data residency](https://elevenlabs.io/docs/product-guides/administration/data-residency), make sure that both `apiEndpoint` and `websocketUrl` point to the same geographic region. For example `https://api.eu.residency.elevenlabs.io` and `wss://livekit.rtc.eu.residency.elevenlabs.io` respectively. A mismatch will result in errors when authenticating.
 
+### Audio processing
+
+On Android 10 and newer, the SDK uses the device's built-in echo canceller and noise suppressor when the device has them. To use WebRTC's software ones instead, set `useHardwareAudioProcessing = false`:
+
+```kotlin
+val config = ConversationConfig(
+    agentId = "<your_agent_id>",
+    audioConfiguration = AudioPipelineConfiguration(
+        useHardwareAudioProcessing = false,
+    ),
+)
+```
+
+This can help when the agent hears its own voice and interrupts itself. The setting applies to the current session only.
+
 ---
 
 ## Callbacks Overview

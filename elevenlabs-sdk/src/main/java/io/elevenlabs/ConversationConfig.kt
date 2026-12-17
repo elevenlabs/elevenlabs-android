@@ -22,11 +22,14 @@ data class MutedSpeechEvent(val audioLevel: Float)
  * @param useSoftwareMute When true, the microphone track stays open when muted and outbound audio is zeroed locally. Enables [onMutedSpeech].
  * @param onMutedSpeech Invoked when local speech is detected while muted. Delivered on the main thread. Use this to show a "you're speaking while muted" indicator.
  * @param mutedSpeechThreshold Audio level in dB at which speech is detected. Defaults to -35 dB. Lower values are more sensitive.
+ * @param useHardwareAudioProcessing When false, WebRTC's software echo canceller and noise suppressor replace the device's built-in ones. Defaults to true.
+ * Can help when the agent hears its own voice and interrupts itself.
  */
 data class AudioPipelineConfiguration(
     val useSoftwareMute: Boolean = false,
     val onMutedSpeech: ((event: MutedSpeechEvent) -> Unit)? = null,
     val mutedSpeechThreshold: Float? = null,
+    val useHardwareAudioProcessing: Boolean = true,
 )
 
 /**
@@ -59,7 +62,7 @@ data class AudioPipelineConfiguration(
  * @param startingWorkflowNodeId Optional workflow node ID to start at instead of the default entry
  * @param procedureIds Optional procedure IDs to make available to the starting agent. An empty list disables all of its procedures.
  * @param startProcedureIds Optional free-form procedure IDs to start when the conversation starts (at most five)
- * @param audioConfiguration Optional microphone pipeline settings (software mute, muted-speech callbacks)
+ * @param audioConfiguration Optional microphone pipeline settings (software mute, muted-speech callbacks, hardware audio processing)
  */
 data class ConversationConfig(
     val agentId: String? = null,

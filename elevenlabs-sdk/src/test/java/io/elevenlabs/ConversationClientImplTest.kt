@@ -5,6 +5,7 @@ import io.elevenlabs.network.TokenService
 import io.elevenlabs.network.TokenResponse
 import io.livekit.android.room.Room
 import io.mockk.*
+import livekit.org.webrtc.audio.JavaAudioDeviceModule
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -292,5 +293,41 @@ class ConversationClientImplTest {
         coVerify(exactly = 0) {
             anyConstructed<TokenService>().fetchPublicAgentToken(any(), any(), any(), any())
         }
+    }
+
+    @Test
+    fun `audio device module keeps hardware audio processing by default`() {
+        listOf(null, AudioPipelineConfiguration(useSoftwareMute = true)).forEach { audioConfiguration ->
+            val builder = mockk<JavaAudioDeviceModule.Builder>(relaxed = true)
+
+            ConversationClientImpl.configureAudioDeviceModule(
+                builder,
+                ConversationConfig(
+                    conversationToken = "token",
+                    audioInputSampleRate = 16000,
+                    audioConfiguration = audioConfiguration,
+                ),
+            )
+
+            verify { builder.setSampleRate(16000) }
+            verify(exactly = 0) { builder.setUseHardwareAcousticEchoCanceler(any()) }
+            verify(exactly = 0) { builder.setUseHardwareNoiseSuppressor(any()) }
+        }
+    }
+
+    @Test
+    fun `audio device module turns hardware audio processing off when asked`() {
+        val builder = mockk<JavaAudioDeviceModule.Builder>(relaxed = true)
+
+        ConversationClientImpl.configureAudioDeviceModule(
+            builder,
+            ConversationConfig(
+                conversationToken = "token",
+                audioConfiguration = AudioPipelineConfiguration(useHardwareAudioProcessing = false),
+            ),
+        )
+
+        verify { builder.setUseHardwareAcousticEchoCanceler(false) }
+        verify { builder.setUseHardwareNoiseSuppressor(false) }
     }
 }

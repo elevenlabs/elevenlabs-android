@@ -16,6 +16,7 @@ import io.livekit.android.LiveKitOverrides
 import io.livekit.android.AudioOptions
 import io.livekit.android.AudioType
 import io.livekit.android.audio.AudioProcessorOptions
+import livekit.org.webrtc.audio.JavaAudioDeviceModule
 
 /**
  * Internal implementation of ConversationClient
@@ -89,7 +90,7 @@ internal object ConversationClientImpl {
                         null
                     },
                     javaAudioDeviceModuleCustomizer = { builder ->
-                        builder.setSampleRate(finalConfig.audioInputSampleRate)
+                        configureAudioDeviceModule(builder, finalConfig)
                     },
                     audioProcessorOptions = softwareMuteProcessor?.let {
                         AudioProcessorOptions(capturePostProcessor = it)
@@ -118,6 +119,15 @@ internal object ConversationClientImpl {
 
         session.start()
         return session
+    }
+
+    /** Runs after LiveKit's defaults. Never sets the hardware processing to true: LiveKit keeps it off below Android 10. */
+    internal fun configureAudioDeviceModule(builder: JavaAudioDeviceModule.Builder, config: ConversationConfig) {
+        builder.setSampleRate(config.audioInputSampleRate)
+        if (config.audioConfiguration?.useHardwareAudioProcessing == false) {
+            builder.setUseHardwareAcousticEchoCanceler(false)
+            builder.setUseHardwareNoiseSuppressor(false)
+        }
     }
 
     /**
