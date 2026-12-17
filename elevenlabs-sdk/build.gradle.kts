@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.elevenlabs"
-version = "0.13.1"
+version = "0.15.0"
 
 android {
 namespace = "io.elevenlabs"
